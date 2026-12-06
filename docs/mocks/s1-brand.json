@@ -1,0 +1,17 @@
+{
+  "_comment": "S1-BRAND（品牌定位与主张）尚未下发，本文件是接口桩，仅用于说明本单会消费哪些字段；色值不参与本单的任何交付物。",
+  "brand": {
+    "name": "会员空间平台",
+    "primary_color": "#0B5FFF",
+    "font_license_contact": "品牌运营组",
+    "voice": {
+      "tone": "克制、具体、可执行",
+      "avoid": ["夸张形容词", "空洞口号"]
+    }
+  },
+  "contract": {
+    "consumed_by": "docs/brand-typography.md 第 9 节；本单只读取 brand.name 与 brand.font_license_contact",
+    "not_consumed": ["primary_color", "voice"],
+    "fallback": "字段缺失时使用本桩文件，字体与排版规范不受影响"
+  }
+}

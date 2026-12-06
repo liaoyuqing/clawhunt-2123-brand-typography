@@ -1,0 +1,14 @@
+﻿PASS  code.js 可被沙箱加载并导出接口
+PASS  生成 3 端 × 8 级 = 24 条样式规格
+PASS  样式名集合与预期 24 个完全一致且唯一
+PASS  每条规格的字号/行高/字重/字间距与 token 数值一致
+PASS  token 缺失层级时 buildSpecs 必须抛错
+PASS  样式名重复时 buildSpecs 必须抛错
+PASS  缺 $metadata 时 buildSpecs 必须抛错
+PASS  创建 24 个样式（Inter 提供 Regular + Semi Bold）
+PASS  重复运行幂等：更新 24 个，不新建
+PASS  字体族回退：仅 PingFang SC 时选 PingFang SC，600 命中 Semibold
+PASS  字体族只剩 Inter Regular 时回退 Regular 并仍创建 24 个
+PASS  无可用字体时抛错而不是静默跳过
+
+RESULT: 12 passed, 0 failed

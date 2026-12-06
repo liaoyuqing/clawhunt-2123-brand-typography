@@ -1,0 +1,221 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>品牌规范 · 字体与排版 · 三端样张</title>
+<link rel="stylesheet" href="tokens.css" />
+<style>
+  :root { --ink: #14171a; --muted: #6b7280; --line: #e5e7eb; --bg: #ffffff; --accent: #0b5fff; }
+  * { box-sizing: border-box; }
+  body { margin: 0; padding: 40px 32px 80px; background: var(--bg); color: var(--ink); font-family: var(--font-family-web); }
+  header, section { max-width: 1180px; margin: 0 auto; }
+  header { padding-bottom: 24px; border-bottom: 1px solid var(--line); }
+  h1 { margin: 0 0 8px; font-size: 40px; line-height: 48px; font-weight: 600; letter-spacing: -0.01em; }
+  .lede { margin: 0; font-size: 16px; line-height: 28px; color: var(--muted); }
+  section { padding-top: 40px; }
+  h2 { margin: 32px 0 12px; font-size: 24px; line-height: 32px; font-weight: 600; }
+  p, li { font-size: 14px; line-height: 22px; }
+  table { width: 100%; border-collapse: collapse; margin: 8px 0 24px; }
+  th, td { border-bottom: 1px solid var(--line); padding: 10px 8px; text-align: left; vertical-align: middle; }
+  th { font-size: 12px; line-height: 16px; font-weight: 600; letter-spacing: 0.08em; color: var(--muted); text-transform: uppercase; }
+  td.name, td.num { font-family: var(--font-family-mono); font-size: 12px; }
+  td.num { font-variant-numeric: tabular-nums; text-align: right; white-space: nowrap; }
+  .muted { color: var(--muted); }
+  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px; }
+  .card { border: 1px solid var(--line); border-radius: 10px; padding: 16px; }
+  .card h3 { margin: 0 0 8px; font-size: 16px; line-height: 26px; font-weight: 600; }
+  .num { font-variant-numeric: var(--numeric-variant); font-feature-settings: var(--numeric-feature); }
+  .ok { color: #0a7a3b; }
+  .bad { color: #b42318; }
+  .truncate-1 { overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+  .truncate-2, .truncate-3 { display: -webkit-box; -webkit-box-orient: vertical; overflow: hidden; }
+  .truncate-2 { -webkit-line-clamp: 2; }
+  .truncate-3 { -webkit-line-clamp: 3; }
+  .box { width: 300px; border: 1px dashed var(--line); border-radius: 8px; padding: 10px; font-size: 14px; line-height: 22px; }
+  code { font-family: var(--font-family-mono); font-size: 12px; background: #f4f5f7; padding: 1px 5px; border-radius: 4px; }
+  footer { max-width: 1180px; margin: 48px auto 0; padding-top: 16px; border-top: 1px solid var(--line); color: var(--muted); font-size: 12px; line-height: 20px; }
+</style>
+</head>
+<body>
+<header>
+  <h1>品牌规范 · 字体与排版 · 三端样张</h1>
+  <p class="lede">数值全部来自 <code>tokens/typography.tokens.json</code>，由 <code>tools/build-specimen.mjs</code> 生成 <code>tokens.css</code>。直接双击本文件即可在浏览器打开；样式偏差以 token 为准。</p>
+</header>
+
+<section id="stack">
+  <h2>字体栈（系统字体，零网络请求）</h2>
+  <p class="text-wb-body">中文示例：会员空间平台把场地运营升级为产业资源连接，数据主权归会员企业所有。</p>
+  <p class="text-wb-body">西文示例：Member Space Platform · CRM · SOP · AI Assistant</p>
+  <p class="text-wb-body num">数字示例：1,234.56　98.70%　2026-12-06　¥12,345.00</p>
+  <p class="muted text-wb-caption">小程序不声明字体族，使用微信渲染器默认系统字体；本页用桌面系统字体近似展示。</p>
+</section>
+
+<section id="scale">
+  <h2>三端 8 级字号层级</h2>
+<h2>工作台（Web · px）</h2>
+<table class="scale">
+<thead><tr><th>Figma 样式</th><th>字样（按该级渲染）</th><th>字号</th><th>行高</th><th>字重</th><th>字间距</th></tr></thead>
+<tbody>
+<tr><td class="name">Workbench/Display</td>
+<td><span class="text-wb-display">会员空间运营台</span></td>
+<td class="num">40px</td><td class="num">48px</td>
+<td class="num">600</td><td class="num">-0.02em</td></tr>
+<tr><td class="name">Workbench/H1</td>
+<td><span class="text-wb-h1">会员空间运营台</span></td>
+<td class="num">32px</td><td class="num">40px</td>
+<td class="num">600</td><td class="num">-0.01em</td></tr>
+<tr><td class="name">Workbench/H2</td>
+<td><span class="text-wb-h2">会员空间运营台</span></td>
+<td class="num">24px</td><td class="num">32px</td>
+<td class="num">600</td><td class="num">0em</td></tr>
+<tr><td class="name">Workbench/H3</td>
+<td><span class="text-wb-h3">会员空间运营台</span></td>
+<td class="num">20px</td><td class="num">28px</td>
+<td class="num">600</td><td class="num">0em</td></tr>
+<tr><td class="name">Workbench/Body-Lg</td>
+<td><span class="text-wb-body-lg">会员空间运营台</span></td>
+<td class="num">16px</td><td class="num">26px</td>
+<td class="num">400</td><td class="num">0em</td></tr>
+<tr><td class="name">Workbench/Body</td>
+<td><span class="text-wb-body">会员空间运营台</span></td>
+<td class="num">14px</td><td class="num">22px</td>
+<td class="num">400</td><td class="num">0em</td></tr>
+<tr><td class="name">Workbench/Caption</td>
+<td><span class="text-wb-caption">会员空间运营台</span></td>
+<td class="num">12px</td><td class="num">20px</td>
+<td class="num">400</td><td class="num">0.01em</td></tr>
+<tr><td class="name">Workbench/Overline</td>
+<td><span class="text-wb-overline">会员空间运营台</span></td>
+<td class="num">12px</td><td class="num">16px</td>
+<td class="num">600</td><td class="num">0.08em</td></tr>
+</tbody></table>
+<h2>官网（Web · px）</h2>
+<table class="scale">
+<thead><tr><th>Figma 样式</th><th>字样（按该级渲染）</th><th>字号</th><th>行高</th><th>字重</th><th>字间距</th></tr></thead>
+<tbody>
+<tr><td class="name">Site/Display</td>
+<td><span class="text-site-display">连接产业资源的会员空间</span></td>
+<td class="num">56px</td><td class="num">64px</td>
+<td class="num">600</td><td class="num">-0.02em</td></tr>
+<tr><td class="name">Site/H1</td>
+<td><span class="text-site-h1">连接产业资源的会员空间</span></td>
+<td class="num">40px</td><td class="num">48px</td>
+<td class="num">600</td><td class="num">-0.01em</td></tr>
+<tr><td class="name">Site/H2</td>
+<td><span class="text-site-h2">连接产业资源的会员空间</span></td>
+<td class="num">32px</td><td class="num">40px</td>
+<td class="num">600</td><td class="num">-0.005em</td></tr>
+<tr><td class="name">Site/H3</td>
+<td><span class="text-site-h3">连接产业资源的会员空间</span></td>
+<td class="num">24px</td><td class="num">32px</td>
+<td class="num">600</td><td class="num">0em</td></tr>
+<tr><td class="name">Site/Body-Lg</td>
+<td><span class="text-site-body-lg">连接产业资源的会员空间</span></td>
+<td class="num">18px</td><td class="num">30px</td>
+<td class="num">400</td><td class="num">0em</td></tr>
+<tr><td class="name">Site/Body</td>
+<td><span class="text-site-body">连接产业资源的会员空间</span></td>
+<td class="num">16px</td><td class="num">28px</td>
+<td class="num">400</td><td class="num">0em</td></tr>
+<tr><td class="name">Site/Caption</td>
+<td><span class="text-site-caption">连接产业资源的会员空间</span></td>
+<td class="num">14px</td><td class="num">22px</td>
+<td class="num">400</td><td class="num">0.01em</td></tr>
+<tr><td class="name">Site/Overline</td>
+<td><span class="text-site-overline">连接产业资源的会员空间</span></td>
+<td class="num">12px</td><td class="num">18px</td>
+<td class="num">600</td><td class="num">0.1em</td></tr>
+</tbody></table>
+<h2>小程序会员端（rpx）</h2>
+<table class="scale">
+<thead><tr><th>Figma 样式</th><th>字样（按该级渲染）</th><th>字号</th><th>行高</th><th>字重</th><th>字间距</th></tr></thead>
+<tbody>
+<tr><td class="name">MiniApp/Display</td>
+<td><span class="text-mp-display">我的会员权益</span></td>
+<td class="num">72rpx<br><span class="muted">36px</span></td><td class="num">88rpx<br><span class="muted">44px</span></td>
+<td class="num">600</td><td class="num">-0.02em</td></tr>
+<tr><td class="name">MiniApp/H1</td>
+<td><span class="text-mp-h1">我的会员权益</span></td>
+<td class="num">56rpx<br><span class="muted">28px</span></td><td class="num">72rpx<br><span class="muted">36px</span></td>
+<td class="num">600</td><td class="num">-0.01em</td></tr>
+<tr><td class="name">MiniApp/H2</td>
+<td><span class="text-mp-h2">我的会员权益</span></td>
+<td class="num">44rpx<br><span class="muted">22px</span></td><td class="num">60rpx<br><span class="muted">30px</span></td>
+<td class="num">600</td><td class="num">0em</td></tr>
+<tr><td class="name">MiniApp/H3</td>
+<td><span class="text-mp-h3">我的会员权益</span></td>
+<td class="num">36rpx<br><span class="muted">18px</span></td><td class="num">52rpx<br><span class="muted">26px</span></td>
+<td class="num">600</td><td class="num">0em</td></tr>
+<tr><td class="name">MiniApp/Body-Lg</td>
+<td><span class="text-mp-body-lg">我的会员权益</span></td>
+<td class="num">32rpx<br><span class="muted">16px</span></td><td class="num">48rpx<br><span class="muted">24px</span></td>
+<td class="num">400</td><td class="num">0em</td></tr>
+<tr><td class="name">MiniApp/Body</td>
+<td><span class="text-mp-body">我的会员权益</span></td>
+<td class="num">28rpx<br><span class="muted">14px</span></td><td class="num">44rpx<br><span class="muted">22px</span></td>
+<td class="num">400</td><td class="num">0em</td></tr>
+<tr><td class="name">MiniApp/Caption</td>
+<td><span class="text-mp-caption">我的会员权益</span></td>
+<td class="num">24rpx<br><span class="muted">12px</span></td><td class="num">36rpx<br><span class="muted">18px</span></td>
+<td class="num">400</td><td class="num">0.01em</td></tr>
+<tr><td class="name">MiniApp/Overline</td>
+<td><span class="text-mp-overline">我的会员权益</span></td>
+<td class="num">22rpx<br><span class="muted">11px</span></td><td class="num">32rpx<br><span class="muted">16px</span></td>
+<td class="num">600</td><td class="num">0.08em</td></tr>
+</tbody></table>
+</section>
+
+<section id="money">
+  <h2>金额与数字格式</h2>
+  <table>
+    <thead><tr><th>场景</th><th>渲染结果</th><th>规则</th></tr></thead>
+    <tbody>
+      <tr><td>表格金额</td><td class="num">¥1,234.56</td><td>¥ 前缀、千分位、两位小数</td></tr>
+      <tr><td>正文金额</td><td class="num">1,234.56 元</td><td>数字 + 半角空格 + 元</td></tr>
+      <tr><td>负数（减号）</td><td class="num">-¥1,234.56</td><td>减号紧贴货币符号</td></tr>
+      <tr><td>负数（括号）</td><td class="num">(¥1,234.56)</td><td>对账 / 差额列</td></tr>
+      <tr><td>零值</td><td class="num">¥0.00</td><td>不显示负号</td></tr>
+      <tr><td>紧凑值（万元）</td><td class="num">123.46 万元</td><td>驾驶舱卡片</td></tr>
+      <tr><td>紧凑值（亿元）</td><td class="num">1.00 亿元</td><td>驾驶舱卡片</td></tr>
+    </tbody>
+  </table>
+  <p class="muted">金额数值由系统以「分」提供整数，前端只格式化（参考 <code>tools/money-format.mjs</code>）。</p>
+</section>
+
+<section id="mixed">
+  <h2>中英文混排</h2>
+  <div class="grid">
+    <div class="card"><h3>正确</h3>
+      <p class="ok">使用 Figma 输出文字样式，共 24 个。</p>
+      <p class="ok">增长 12%，耗时 3 天，金额 1,234.56 元。</p>
+      <p class="ok">详见 docs/brand-typography.md（第 3.4 节）。</p>
+    </div>
+    <div class="card"><h3>错误</h3>
+      <p class="bad">使用Figma输出文字样式,共24个.</p>
+      <p class="bad">增长12%,耗时3天,金额¥ 1,234.56。</p>
+      <p class="bad">详见 docs／brand-typography.md（第 3.4 节）。</p>
+    </div>
+  </div>
+</section>
+
+<section id="truncate">
+  <h2>截断与多行省略</h2>
+  <div class="grid">
+    <div class="card"><h3>单行截断（表格 / 列表）</h3>
+      <div class="box truncate-1">产业资源对接与商机流转工作台 · 2026 年第四季度运营复盘会议纪要</div>
+    </div>
+    <div class="card"><h3>两行省略（卡片标题）</h3>
+      <div class="box truncate-2">产业资源对接与商机流转工作台：把会员企业的供给与需求在同一个空间内匹配，减少中间环节，缩短成交周期。</div>
+    </div>
+    <div class="card"><h3>三行省略（摘要）</h3>
+      <div class="box truncate-3">知识库与 SOP 工作台把分散在个人电脑里的流程文档集中管理，按角色授权，支持版本回溯与变更留痕；新员工入职时按岗位自动推送必读条目，阅读进度可统计。</div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  本页为静态样张，不依赖构建工具；tokens.css 由 <code>node tools/build-specimen.mjs</code> 生成，<code>node tools/verify.mjs</code> 校验其与 token 文件一致。
+</footer>
+</body>
+</html>

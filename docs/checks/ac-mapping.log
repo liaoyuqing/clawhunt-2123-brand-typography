@@ -1,0 +1,30 @@
+# 机器可读验收对照（固定 5 列：AC | 状态项 | 期望值 | 实测值 | 证据文件）
+AC | 端数 | 3 | 3 | tokens/typography.tokens.json
+AC | 层级数/端 | 8 | 8 | tokens/typography.tokens.json
+AC | 属性数/级 | 5 | 5 | tokens/typography.tokens.json
+AC | 样式规格数 | 24 | 24 | tools/figma-text-styles/code.js
+AC | 样式名集合 | Workbench/*,Site/*,MiniApp/* 各 8 | 一致 | docs/checks/test-figma-plugin.txt
+AC | 每级字号 | 正数 px | 24/24 通过 | docs/checks/verify-output.txt
+AC | 每级行高 >= 字号 | true | 24/24 通过 | docs/checks/verify-output.txt
+AC | 字重取值 | 400/600 | 24/24 通过 | docs/checks/verify-output.txt
+AC | 字间距单位 | em | 24/24 通过 | docs/checks/verify-output.txt
+AC | 小程序 rpx 与 px 比 | 2.0 | 16/16 组 2:1 | docs/checks/verify-output.txt
+AC | rpx 换算表 375 列 | 公式重算 | 8/8 行一致 | docs/checks/verify-output.txt
+AC | rpx 换算表 390 列 | 公式重算 | 8/8 行一致 | docs/checks/verify-output.txt
+AC | rpx 换算表 414 列 | 公式重算 | 8/8 行一致 | docs/checks/verify-output.txt
+AC | 行高换算表 三列 | 公式重算 | 24/24 单元格一致 | docs/checks/verify-output.txt
+AC | Web 字体栈网络请求 | 0 | 0（无 url()/外域） | docs/checks/verify-output.txt
+AC | 字体栈回退层数 | 8 | 8 | docs/brand-typography.md
+AC | 境外在线字体 | 0 | 0（Google Fonts 等明令禁止） | docs/brand-typography.md
+AC | 字体许可证说明 | 存在 | 6 行许可证表 | docs/brand-typography.md
+AC | 子集化方案 | 存在 | pyftsubset + unicode-range 分片 | docs/brand-typography.md
+AC | 小程序字体族 | inherit | inherit | tokens/typography.tokens.json
+AC | Markdown 样式名覆盖 | 24 | 24 | docs/checks/verify-output.txt
+AC | Markdown token 路径覆盖 | 24 | 24 | docs/checks/verify-output.txt
+AC | 修订前后对照行数 | >=12 | 12 | docs/brand-typography.md
+AC | 样张文字样式覆盖 | 24 | 24 | docs/checks/verify-output.txt
+AC | 样张 CSS 与 token 同源 | 一致 | 一致（7663 字符） | docs/checks/verify-output.txt
+AC | 金额示例 | 6 条 | 6/6 一致 | docs/checks/verify-output.txt
+AC | 金额单测 | 5 通过 | 5 pass / 0 fail | docs/checks/test-money.txt
+AC | 插件单测 | 12 通过 | 12 pass / 0 fail | docs/checks/test-figma-plugin.txt
+AC | 一致性校验总计 | 0 失败 | 26 pass / 0 fail | docs/checks/verify-output.txt

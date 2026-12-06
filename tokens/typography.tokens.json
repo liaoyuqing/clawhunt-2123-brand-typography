@@ -1,0 +1,769 @@
+{
+  "$metadata": {
+    "tokenSetOrder": [
+      "core",
+      "web-workbench",
+      "web-site",
+      "mini-program"
+    ]
+  },
+  "core": {
+    "font": {
+      "family": {
+        "web": {
+          "value": "-apple-system, BlinkMacSystemFont, \"Segoe UI\", \"PingFang SC\", \"Hiragino Sans GB\", \"Microsoft YaHei\", \"Helvetica Neue\", Arial, sans-serif",
+          "type": "fontFamilies",
+          "$description": "Web 端（工作台与官网）字体栈：西文优先、中文回退，全部为系统本地字体，无网络加载"
+        },
+        "mono": {
+          "value": "ui-monospace, SFMono-Regular, \"SF Mono\", Menlo, Consolas, \"Liberation Mono\", monospace",
+          "type": "fontFamilies",
+          "$description": "等宽字体栈，仅用于代码、ID、密钥指纹"
+        },
+        "mini": {
+          "value": "inherit",
+          "type": "fontFamilies",
+          "$description": "小程序不声明自定义字体族，继承微信渲染器默认系统字体（iOS: PingFang SC，Android: 系统无衬线体）"
+        }
+      },
+      "numeric": {
+        "variant": {
+          "value": "tabular-nums",
+          "type": "other",
+          "$description": "金额、编号、日期统一启用等宽数字，保证纵向对齐"
+        },
+        "feature": {
+          "value": "\"tnum\" 1, \"lnum\" 1",
+          "type": "other",
+          "$description": "font-feature-settings 回退写法，兼容不支持 font-variant-numeric 的旧内核"
+        }
+      }
+    }
+  },
+  "web-workbench": {
+    "typography": {
+      "workbench": {
+        "fontFamily": {
+          "value": "{font.family.web}",
+          "type": "fontFamilies"
+        },
+        "display": {
+          "styleName": {
+            "value": "Workbench/Display",
+            "type": "other",
+            "$description": "Figma 文字样式名，按「端/层级」命名，与 token 路径 typography.workbench.display 一一对应"
+          },
+          "fontSize": {
+            "value": "40px",
+            "type": "fontSizes",
+            "$description": "40px"
+          },
+          "lineHeight": {
+            "value": "48px",
+            "type": "lineHeights",
+            "$description": "48px"
+          },
+          "fontWeight": {
+            "value": "600",
+            "type": "fontWeights"
+          },
+          "letterSpacing": {
+            "value": "-0.02em",
+            "type": "letterSpacing"
+          }
+        },
+        "h1": {
+          "styleName": {
+            "value": "Workbench/H1",
+            "type": "other",
+            "$description": "Figma 文字样式名，按「端/层级」命名，与 token 路径 typography.workbench.h1 一一对应"
+          },
+          "fontSize": {
+            "value": "32px",
+            "type": "fontSizes",
+            "$description": "32px"
+          },
+          "lineHeight": {
+            "value": "40px",
+            "type": "lineHeights",
+            "$description": "40px"
+          },
+          "fontWeight": {
+            "value": "600",
+            "type": "fontWeights"
+          },
+          "letterSpacing": {
+            "value": "-0.01em",
+            "type": "letterSpacing"
+          }
+        },
+        "h2": {
+          "styleName": {
+            "value": "Workbench/H2",
+            "type": "other",
+            "$description": "Figma 文字样式名，按「端/层级」命名，与 token 路径 typography.workbench.h2 一一对应"
+          },
+          "fontSize": {
+            "value": "24px",
+            "type": "fontSizes",
+            "$description": "24px"
+          },
+          "lineHeight": {
+            "value": "32px",
+            "type": "lineHeights",
+            "$description": "32px"
+          },
+          "fontWeight": {
+            "value": "600",
+            "type": "fontWeights"
+          },
+          "letterSpacing": {
+            "value": "0em",
+            "type": "letterSpacing"
+          }
+        },
+        "h3": {
+          "styleName": {
+            "value": "Workbench/H3",
+            "type": "other",
+            "$description": "Figma 文字样式名，按「端/层级」命名，与 token 路径 typography.workbench.h3 一一对应"
+          },
+          "fontSize": {
+            "value": "20px",
+            "type": "fontSizes",
+            "$description": "20px"
+          },
+          "lineHeight": {
+            "value": "28px",
+            "type": "lineHeights",
+            "$description": "28px"
+          },
+          "fontWeight": {
+            "value": "600",
+            "type": "fontWeights"
+          },
+          "letterSpacing": {
+            "value": "0em",
+            "type": "letterSpacing"
+          }
+        },
+        "body-lg": {
+          "styleName": {
+            "value": "Workbench/Body-Lg",
+            "type": "other",
+            "$description": "Figma 文字样式名，按「端/层级」命名，与 token 路径 typography.workbench.body-lg 一一对应"
+          },
+          "fontSize": {
+            "value": "16px",
+            "type": "fontSizes",
+            "$description": "16px"
+          },
+          "lineHeight": {
+            "value": "26px",
+            "type": "lineHeights",
+            "$description": "26px"
+          },
+          "fontWeight": {
+            "value": "400",
+            "type": "fontWeights"
+          },
+          "letterSpacing": {
+            "value": "0em",
+            "type": "letterSpacing"
+          }
+        },
+        "body": {
+          "styleName": {
+            "value": "Workbench/Body",
+            "type": "other",
+            "$description": "Figma 文字样式名，按「端/层级」命名，与 token 路径 typography.workbench.body 一一对应"
+          },
+          "fontSize": {
+            "value": "14px",
+            "type": "fontSizes",
+            "$description": "14px"
+          },
+          "lineHeight": {
+            "value": "22px",
+            "type": "lineHeights",
+            "$description": "22px"
+          },
+          "fontWeight": {
+            "value": "400",
+            "type": "fontWeights"
+          },
+          "letterSpacing": {
+            "value": "0em",
+            "type": "letterSpacing"
+          }
+        },
+        "caption": {
+          "styleName": {
+            "value": "Workbench/Caption",
+            "type": "other",
+            "$description": "Figma 文字样式名，按「端/层级」命名，与 token 路径 typography.workbench.caption 一一对应"
+          },
+          "fontSize": {
+            "value": "12px",
+            "type": "fontSizes",
+            "$description": "12px"
+          },
+          "lineHeight": {
+            "value": "20px",
+            "type": "lineHeights",
+            "$description": "20px"
+          },
+          "fontWeight": {
+            "value": "400",
+            "type": "fontWeights"
+          },
+          "letterSpacing": {
+            "value": "0.01em",
+            "type": "letterSpacing"
+          }
+        },
+        "overline": {
+          "styleName": {
+            "value": "Workbench/Overline",
+            "type": "other",
+            "$description": "Figma 文字样式名，按「端/层级」命名，与 token 路径 typography.workbench.overline 一一对应"
+          },
+          "fontSize": {
+            "value": "12px",
+            "type": "fontSizes",
+            "$description": "12px"
+          },
+          "lineHeight": {
+            "value": "16px",
+            "type": "lineHeights",
+            "$description": "16px"
+          },
+          "fontWeight": {
+            "value": "600",
+            "type": "fontWeights"
+          },
+          "letterSpacing": {
+            "value": "0.08em",
+            "type": "letterSpacing"
+          }
+        }
+      }
+    }
+  },
+  "web-site": {
+    "typography": {
+      "site": {
+        "fontFamily": {
+          "value": "{font.family.web}",
+          "type": "fontFamilies"
+        },
+        "display": {
+          "styleName": {
+            "value": "Site/Display",
+            "type": "other",
+            "$description": "Figma 文字样式名，按「端/层级」命名，与 token 路径 typography.site.display 一一对应"
+          },
+          "fontSize": {
+            "value": "56px",
+            "type": "fontSizes",
+            "$description": "56px"
+          },
+          "lineHeight": {
+            "value": "64px",
+            "type": "lineHeights",
+            "$description": "64px"
+          },
+          "fontWeight": {
+            "value": "600",
+            "type": "fontWeights"
+          },
+          "letterSpacing": {
+            "value": "-0.02em",
+            "type": "letterSpacing"
+          }
+        },
+        "h1": {
+          "styleName": {
+            "value": "Site/H1",
+            "type": "other",
+            "$description": "Figma 文字样式名，按「端/层级」命名，与 token 路径 typography.site.h1 一一对应"
+          },
+          "fontSize": {
+            "value": "40px",
+            "type": "fontSizes",
+            "$description": "40px"
+          },
+          "lineHeight": {
+            "value": "48px",
+            "type": "lineHeights",
+            "$description": "48px"
+          },
+          "fontWeight": {
+            "value": "600",
+            "type": "fontWeights"
+          },
+          "letterSpacing": {
+            "value": "-0.01em",
+            "type": "letterSpacing"
+          }
+        },
+        "h2": {
+          "styleName": {
+            "value": "Site/H2",
+            "type": "other",
+            "$description": "Figma 文字样式名，按「端/层级」命名，与 token 路径 typography.site.h2 一一对应"
+          },
+          "fontSize": {
+            "value": "32px",
+            "type": "fontSizes",
+            "$description": "32px"
+          },
+          "lineHeight": {
+            "value": "40px",
+            "type": "lineHeights",
+            "$description": "40px"
+          },
+          "fontWeight": {
+            "value": "600",
+            "type": "fontWeights"
+          },
+          "letterSpacing": {
+            "value": "-0.005em",
+            "type": "letterSpacing"
+          }
+        },
+        "h3": {
+          "styleName": {
+            "value": "Site/H3",
+            "type": "other",
+            "$description": "Figma 文字样式名，按「端/层级」命名，与 token 路径 typography.site.h3 一一对应"
+          },
+          "fontSize": {
+            "value": "24px",
+            "type": "fontSizes",
+            "$description": "24px"
+          },
+          "lineHeight": {
+            "value": "32px",
+            "type": "lineHeights",
+            "$description": "32px"
+          },
+          "fontWeight": {
+            "value": "600",
+            "type": "fontWeights"
+          },
+          "letterSpacing": {
+            "value": "0em",
+            "type": "letterSpacing"
+          }
+        },
+        "body-lg": {
+          "styleName": {
+            "value": "Site/Body-Lg",
+            "type": "other",
+            "$description": "Figma 文字样式名，按「端/层级」命名，与 token 路径 typography.site.body-lg 一一对应"
+          },
+          "fontSize": {
+            "value": "18px",
+            "type": "fontSizes",
+            "$description": "18px"
+          },
+          "lineHeight": {
+            "value": "30px",
+            "type": "lineHeights",
+            "$description": "30px"
+          },
+          "fontWeight": {
+            "value": "400",
+            "type": "fontWeights"
+          },
+          "letterSpacing": {
+            "value": "0em",
+            "type": "letterSpacing"
+          }
+        },
+        "body": {
+          "styleName": {
+            "value": "Site/Body",
+            "type": "other",
+            "$description": "Figma 文字样式名，按「端/层级」命名，与 token 路径 typography.site.body 一一对应"
+          },
+          "fontSize": {
+            "value": "16px",
+            "type": "fontSizes",
+            "$description": "16px"
+          },
+          "lineHeight": {
+            "value": "28px",
+            "type": "lineHeights",
+            "$description": "28px"
+          },
+          "fontWeight": {
+            "value": "400",
+            "type": "fontWeights"
+          },
+          "letterSpacing": {
+            "value": "0em",
+            "type": "letterSpacing"
+          }
+        },
+        "caption": {
+          "styleName": {
+            "value": "Site/Caption",
+            "type": "other",
+            "$description": "Figma 文字样式名，按「端/层级」命名，与 token 路径 typography.site.caption 一一对应"
+          },
+          "fontSize": {
+            "value": "14px",
+            "type": "fontSizes",
+            "$description": "14px"
+          },
+          "lineHeight": {
+            "value": "22px",
+            "type": "lineHeights",
+            "$description": "22px"
+          },
+          "fontWeight": {
+            "value": "400",
+            "type": "fontWeights"
+          },
+          "letterSpacing": {
+            "value": "0.01em",
+            "type": "letterSpacing"
+          }
+        },
+        "overline": {
+          "styleName": {
+            "value": "Site/Overline",
+            "type": "other",
+            "$description": "Figma 文字样式名，按「端/层级」命名，与 token 路径 typography.site.overline 一一对应"
+          },
+          "fontSize": {
+            "value": "12px",
+            "type": "fontSizes",
+            "$description": "12px"
+          },
+          "lineHeight": {
+            "value": "18px",
+            "type": "lineHeights",
+            "$description": "18px"
+          },
+          "fontWeight": {
+            "value": "600",
+            "type": "fontWeights"
+          },
+          "letterSpacing": {
+            "value": "0.1em",
+            "type": "letterSpacing"
+          }
+        }
+      }
+    }
+  },
+  "mini-program": {
+    "typography": {
+      "miniApp": {
+        "fontFamily": {
+          "value": "{font.family.mini}",
+          "type": "fontFamilies"
+        },
+        "display": {
+          "styleName": {
+            "value": "MiniApp/Display",
+            "type": "other",
+            "$description": "Figma 文字样式名，按「端/层级」命名，与 token 路径 typography.miniApp.display 一一对应"
+          },
+          "fontSize": {
+            "value": "36px",
+            "type": "fontSizes",
+            "$description": "微信小程序 72rpx，750 设计宽下等价 36px（375 屏宽）",
+            "$extensions": {
+              "brand.typography": {
+                "rpx": "72rpx",
+                "pxAt375": "36px"
+              }
+            }
+          },
+          "lineHeight": {
+            "value": "44px",
+            "type": "lineHeights",
+            "$description": "微信小程序 88rpx，750 设计宽下等价 44px（375 屏宽）",
+            "$extensions": {
+              "brand.typography": {
+                "rpx": "88rpx",
+                "pxAt375": "44px"
+              }
+            }
+          },
+          "fontWeight": {
+            "value": "600",
+            "type": "fontWeights"
+          },
+          "letterSpacing": {
+            "value": "-0.02em",
+            "type": "letterSpacing"
+          }
+        },
+        "h1": {
+          "styleName": {
+            "value": "MiniApp/H1",
+            "type": "other",
+            "$description": "Figma 文字样式名，按「端/层级」命名，与 token 路径 typography.miniApp.h1 一一对应"
+          },
+          "fontSize": {
+            "value": "28px",
+            "type": "fontSizes",
+            "$description": "微信小程序 56rpx，750 设计宽下等价 28px（375 屏宽）",
+            "$extensions": {
+              "brand.typography": {
+                "rpx": "56rpx",
+                "pxAt375": "28px"
+              }
+            }
+          },
+          "lineHeight": {
+            "value": "36px",
+            "type": "lineHeights",
+            "$description": "微信小程序 72rpx，750 设计宽下等价 36px（375 屏宽）",
+            "$extensions": {
+              "brand.typography": {
+                "rpx": "72rpx",
+                "pxAt375": "36px"
+              }
+            }
+          },
+          "fontWeight": {
+            "value": "600",
+            "type": "fontWeights"
+          },
+          "letterSpacing": {
+            "value": "-0.01em",
+            "type": "letterSpacing"
+          }
+        },
+        "h2": {
+          "styleName": {
+            "value": "MiniApp/H2",
+            "type": "other",
+            "$description": "Figma 文字样式名，按「端/层级」命名，与 token 路径 typography.miniApp.h2 一一对应"
+          },
+          "fontSize": {
+            "value": "22px",
+            "type": "fontSizes",
+            "$description": "微信小程序 44rpx，750 设计宽下等价 22px（375 屏宽）",
+            "$extensions": {
+              "brand.typography": {
+                "rpx": "44rpx",
+                "pxAt375": "22px"
+              }
+            }
+          },
+          "lineHeight": {
+            "value": "30px",
+            "type": "lineHeights",
+            "$description": "微信小程序 60rpx，750 设计宽下等价 30px（375 屏宽）",
+            "$extensions": {
+              "brand.typography": {
+                "rpx": "60rpx",
+                "pxAt375": "30px"
+              }
+            }
+          },
+          "fontWeight": {
+            "value": "600",
+            "type": "fontWeights"
+          },
+          "letterSpacing": {
+            "value": "0em",
+            "type": "letterSpacing"
+          }
+        },
+        "h3": {
+          "styleName": {
+            "value": "MiniApp/H3",
+            "type": "other",
+            "$description": "Figma 文字样式名，按「端/层级」命名，与 token 路径 typography.miniApp.h3 一一对应"
+          },
+          "fontSize": {
+            "value": "18px",
+            "type": "fontSizes",
+            "$description": "微信小程序 36rpx，750 设计宽下等价 18px（375 屏宽）",
+            "$extensions": {
+              "brand.typography": {
+                "rpx": "36rpx",
+                "pxAt375": "18px"
+              }
+            }
+          },
+          "lineHeight": {
+            "value": "26px",
+            "type": "lineHeights",
+            "$description": "微信小程序 52rpx，750 设计宽下等价 26px（375 屏宽）",
+            "$extensions": {
+              "brand.typography": {
+                "rpx": "52rpx",
+                "pxAt375": "26px"
+              }
+            }
+          },
+          "fontWeight": {
+            "value": "600",
+            "type": "fontWeights"
+          },
+          "letterSpacing": {
+            "value": "0em",
+            "type": "letterSpacing"
+          }
+        },
+        "body-lg": {
+          "styleName": {
+            "value": "MiniApp/Body-Lg",
+            "type": "other",
+            "$description": "Figma 文字样式名，按「端/层级」命名，与 token 路径 typography.miniApp.body-lg 一一对应"
+          },
+          "fontSize": {
+            "value": "16px",
+            "type": "fontSizes",
+            "$description": "微信小程序 32rpx，750 设计宽下等价 16px（375 屏宽）",
+            "$extensions": {
+              "brand.typography": {
+                "rpx": "32rpx",
+                "pxAt375": "16px"
+              }
+            }
+          },
+          "lineHeight": {
+            "value": "24px",
+            "type": "lineHeights",
+            "$description": "微信小程序 48rpx，750 设计宽下等价 24px（375 屏宽）",
+            "$extensions": {
+              "brand.typography": {
+                "rpx": "48rpx",
+                "pxAt375": "24px"
+              }
+            }
+          },
+          "fontWeight": {
+            "value": "400",
+            "type": "fontWeights"
+          },
+          "letterSpacing": {
+            "value": "0em",
+            "type": "letterSpacing"
+          }
+        },
+        "body": {
+          "styleName": {
+            "value": "MiniApp/Body",
+            "type": "other",
+            "$description": "Figma 文字样式名，按「端/层级」命名，与 token 路径 typography.miniApp.body 一一对应"
+          },
+          "fontSize": {
+            "value": "14px",
+            "type": "fontSizes",
+            "$description": "微信小程序 28rpx，750 设计宽下等价 14px（375 屏宽）",
+            "$extensions": {
+              "brand.typography": {
+                "rpx": "28rpx",
+                "pxAt375": "14px"
+              }
+            }
+          },
+          "lineHeight": {
+            "value": "22px",
+            "type": "lineHeights",
+            "$description": "微信小程序 44rpx，750 设计宽下等价 22px（375 屏宽）",
+            "$extensions": {
+              "brand.typography": {
+                "rpx": "44rpx",
+                "pxAt375": "22px"
+              }
+            }
+          },
+          "fontWeight": {
+            "value": "400",
+            "type": "fontWeights"
+          },
+          "letterSpacing": {
+            "value": "0em",
+            "type": "letterSpacing"
+          }
+        },
+        "caption": {
+          "styleName": {
+            "value": "MiniApp/Caption",
+            "type": "other",
+            "$description": "Figma 文字样式名，按「端/层级」命名，与 token 路径 typography.miniApp.caption 一一对应"
+          },
+          "fontSize": {
+            "value": "12px",
+            "type": "fontSizes",
+            "$description": "微信小程序 24rpx，750 设计宽下等价 12px（375 屏宽）",
+            "$extensions": {
+              "brand.typography": {
+                "rpx": "24rpx",
+                "pxAt375": "12px"
+              }
+            }
+          },
+          "lineHeight": {
+            "value": "18px",
+            "type": "lineHeights",
+            "$description": "微信小程序 36rpx，750 设计宽下等价 18px（375 屏宽）",
+            "$extensions": {
+              "brand.typography": {
+                "rpx": "36rpx",
+                "pxAt375": "18px"
+              }
+            }
+          },
+          "fontWeight": {
+            "value": "400",
+            "type": "fontWeights"
+          },
+          "letterSpacing": {
+            "value": "0.01em",
+            "type": "letterSpacing"
+          }
+        },
+        "overline": {
+          "styleName": {
+            "value": "MiniApp/Overline",
+            "type": "other",
+            "$description": "Figma 文字样式名，按「端/层级」命名，与 token 路径 typography.miniApp.overline 一一对应"
+          },
+          "fontSize": {
+            "value": "11px",
+            "type": "fontSizes",
+            "$description": "微信小程序 22rpx，750 设计宽下等价 11px（375 屏宽）",
+            "$extensions": {
+              "brand.typography": {
+                "rpx": "22rpx",
+                "pxAt375": "11px"
+              }
+            }
+          },
+          "lineHeight": {
+            "value": "16px",
+            "type": "lineHeights",
+            "$description": "微信小程序 32rpx，750 设计宽下等价 16px（375 屏宽）",
+            "$extensions": {
+              "brand.typography": {
+                "rpx": "32rpx",
+                "pxAt375": "16px"
+              }
+            }
+          },
+          "fontWeight": {
+            "value": "600",
+            "type": "fontWeights"
+          },
+          "letterSpacing": {
+            "value": "0.08em",
+            "type": "letterSpacing"
+          }
+        }
+      }
+    }
+  }
+}

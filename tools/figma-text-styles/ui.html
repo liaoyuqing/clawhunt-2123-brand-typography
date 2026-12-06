@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8" />
+<title>字体与排版 · 24 个文字样式</title>
+<style>
+  :root { color-scheme: light dark; }
+  body { margin: 0; padding: 16px; font: 12px/1.6 -apple-system, "Segoe UI", sans-serif; }
+  h1 { font-size: 14px; margin: 0 0 4px; }
+  p.hint { margin: 0 0 12px; opacity: 0.7; }
+  textarea { width: 100%; height: 180px; box-sizing: border-box; font: 11px/1.5 ui-monospace, Menlo, monospace; }
+  .row { display: flex; gap: 8px; margin: 10px 0; align-items: center; }
+  button { font: inherit; padding: 6px 12px; border-radius: 6px; border: 1px solid rgba(0,0,0,0.2); cursor: pointer; }
+  button.primary { background: #0b6bcb; color: #fff; border-color: transparent; }
+  #status { margin-top: 12px; white-space: pre-wrap; font: 11px/1.6 ui-monospace, Menlo, monospace; }
+</style>
+</head>
+<body>
+<h1>字体与排版 · 24 个文字样式</h1>
+<p class="hint">选择仓库中的 <b>tokens/typography.tokens.json</b>（或粘贴其内容）。插件读取同一份 token 文件，创建 Workbench/*、Site/*、MiniApp/* 三组共 24 个 Text Style；重复运行会按名称更新，不会产生重复样式。</p>
+<div class="row">
+  <input type="file" id="file" accept=".json,application/json" />
+  <span id="fileinfo" class="hint"></span>
+</div>
+<textarea id="tokens" placeholder="选择文件后自动填充，也可直接粘贴 token JSON"></textarea>
+<div class="row">
+  <button class="primary" id="create">创建 / 更新 24 个文字样式</button>
+  <button id="clear">清空</button>
+  <button id="cancel">关闭</button>
+</div>
+<div id="status">等待选择 token 文件……</div>
+<script>
+const $ = (id) => document.getElementById(id);
+const statusEl = $('status');
+
+function setStatus(text) { statusEl.textContent = text; }
+
+$('file').addEventListener('change', (event) => {
+  const file = event.target.files && event.target.files[0];
+  if (!file) return;
+  const reader = new FileReader();
+  reader.onload = () => {
+    $('tokens').value = String(reader.result || '');
+    $('fileinfo').textContent = file.name + ' · ' + file.size + ' bytes';
+    try {
+      const data = JSON.parse($('tokens').value);
+      const sets = (data.$metadata && data.$metadata.tokenSetOrder) || [];
+      setStatus('已载入：' + file.name + '\n集合：' + sets.join(', ') + '\n点击上方按钮创建样式。');
+    } catch (err) {
+      setStatus('JSON 解析失败：' + err.message);
+    }
+  };
+  reader.readAsText(file, 'utf-8');
+});
+
+$('create').addEventListener('click', () => {
+  const text = $('tokens').value.trim();
+  if (!text) { setStatus('请先选择 tokens/typography.tokens.json'); return; }
+  try { JSON.parse(text); } catch (err) { setStatus('JSON 解析失败：' + err.message); return; }
+  setStatus('正在创建……');
+  parent.postMessage({ pluginMessage: { type: 'create', payload: text } }, '*');
+});
+
+$('clear').addEventListener('click', () => { $('tokens').value = ''; $('fileinfo').textContent = ''; setStatus('已清空。'); });
+$('cancel').addEventListener('click', () => parent.postMessage({ pluginMessage: { type: 'cancel' } }, '*'));
+
+window.onmessage = (event) => {
+  const msg = event.data && event.data.pluginMessage;
+  if (!msg) return;
+  if (msg.type === 'error') { setStatus('失败：' + msg.message); return; }
+  if (msg.type === 'done') {
+    const r = msg.result;
+    const lines = [
+      '完成：新建 ' + r.created + ' 个，更新 ' + r.updated + ' 个，共 ' + r.total + ' 个。',
+      '字体族：' + r.family,
+      '',
+    ];
+    for (const s of r.styles) lines.push(s.name + '  ·  ' + s.size + 'px / ' + s.line + 'px / ' + s.weight + '  ·  ' + s.token);
+    setStatus(lines.join('\n'));
+  }
+};
+</script>
+</body>
+</html>

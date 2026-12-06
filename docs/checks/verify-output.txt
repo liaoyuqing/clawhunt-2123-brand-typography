@@ -1,0 +1,43 @@
+﻿
+## token 结构
+PASS  token JSON 可解析且声明 4 个集合  (core > web-workbench > web-site > mini-program)
+PASS  三端集合各含 8 级且无多余层级  (3 端 × 8 级)
+PASS  每级恰好 5 个属性：字号/行高/字重/字间距/styleName  (24 级 × 5 属性)
+PASS  styleName 与「端前缀/层级」一一对应且 24 个唯一  (24 个样式名)
+PASS  token 叶子总数 128（5 core + 3 端字体族 + 120 级属性）  (128 个)
+PASS  字号/行高为合法 px 且行高不小于字号、比例不超过 2.5
+PASS  字重仅 400/600，字间距为 em 且绝对值不超过 0.2
+PASS  小程序 rpx 与 px@375 严格 2:1，且均为整数 rpx  (16 组双值)
+PASS  Web 端不携带 rpx 扩展（避免与小程序混淆）
+
+## 字体栈与许可证
+PASS  Web 字体栈为系统字体且无 url()/外域请求  (8 级回退)
+PASS  小程序字体 token 为 inherit（系统默认）
+PASS  文档含许可证表与自托管子集化方案
+
+## Markdown 章节 ↔ token 一致性
+PASS  章节包含 6 项要求的全部小节  (6 项要求全覆盖)
+PASS  24 个 Figma 样式名全部出现在章节中  (24 个)
+PASS  24 个 token 路径全部出现在章节中
+PASS  修订前后对照表至少 12 行且与假设基线编号对应  (12 行)
+
+## rpx 换算表
+PASS  文档含换算公式与 750 基准说明
+PASS  字号换算表 8 行 × 3 档宽度全部等于公式重算值  (24 个单元格)
+PASS  行高换算表 8 行 × 3 档宽度全部等于公式重算值  (24 个单元格)
+
+## 样张与 CSS
+PASS  specimens/tokens.css 与 token 文件同源（可重建一致）  (7663 字符)
+PASS  样张页引用 tokens.css 并覆盖 24 个文字样式
+
+## Figma 插件
+PASS  manifest.json 合法且主文件/UI 存在  (Brand Typography - 24 Text Styles)
+PASS  code.js 语法可编译（vm.Script）  (7172 字符)
+PASS  插件 buildSpecs 产出的 24 个样式名与 token 完全一致  (24 条)
+PASS  插件说明含 Figma 导入步骤与字体近似声明
+
+## 金额格式化
+PASS  工具输出与文档第 5 节示例逐条一致  (6 条)
+
+SUMMARY: 26 passed, 0 failed
+RESULT: PASS
