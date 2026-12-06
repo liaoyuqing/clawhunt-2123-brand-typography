@@ -139,6 +139,7 @@ RESULT: 12 passed, 0 failed
 ```text
 .
 ├── README.md
+├── .gitattributes                    # 文本统一 LF 行尾
 ├── docs/
 │   ├── brand-typography.md          # 正式章节（含假设基线、对照表、验收对照）
 │   ├── rpx-conversion.md            # rpx ↔ px 换算表与取整策略
@@ -257,7 +258,8 @@ formatCents(-123456);           // -¥1,234.56
 3. **插件未在 Figma 客户端内执行过**：本环境没有 Figma 运行实例，24 个样式的创建逻辑以 mock `figma` API 在 Node 沙箱内验证（12 项单测）；到设计同学机器上按 `tools/figma-text-styles/README.md` 导入即可，属人工一步。
 4. **自托管字体的子集化命令未实跑**：本机未安装 fonttools，`pyftsubset` 命令与体积指标是方案性说明；默认方案为系统字体栈，不依赖子集化即可上线。
 5. **样张截图为人工步骤**：`specimens/index.html` 可直接打开，截图由评审在浏览器完成；页面数值与 token 由 verify 保证同源。
-6. **Tokens Studio 导入未在真实 Figma 会话验证**：JSON 结构按 Tokens Studio 的 `$metadata.tokenSetOrder` + W3C 风格 token 对象书写，并由 verify 校验完整性；若所用 Tokens Studio 版本对 `$extensions` 严格校验，rpx 双值可改放独立集合，不影响主值。
+6. **行尾差异已隔离**：`.gitattributes` 统一 LF；`verify.mjs` 读取时把 CRLF 归一化为 LF。真实验证方式：把全仓文本换成 CRLF 再跑 `node tools/verify.mjs`，仍为 26 passed / 0 failed（修复前此项在 Windows 克隆会误报「CSS 与 token 不一致」）。
+7. **Tokens Studio 导入未在真实 Figma 会话验证**：JSON 结构按 Tokens Studio 的 `$metadata.tokenSetOrder` + W3C 风格 token 对象书写，并由 verify 校验完整性；若所用 Tokens Studio 版本对 `$extensions` 严格校验，rpx 双值可改放独立集合，不影响主值。
 
 ## 许可证与合规
 

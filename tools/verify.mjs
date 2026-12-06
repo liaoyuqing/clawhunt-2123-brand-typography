@@ -12,7 +12,8 @@ import { buildCss } from './build-specimen.mjs';
 import { formatCents } from './money-format.mjs';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
-const read = (rel) => readFileSync(join(ROOT, rel), 'utf8');
+// 统一按 LF 读取：Windows 上 git 可能以 CRLF 检出，行尾差异不应误判为内容不一致。
+const read = (rel) => readFileSync(join(ROOT, rel), 'utf8').replace(/\r\n/g, '\n');
 const exists = (rel) => existsSync(join(ROOT, rel));
 
 const LEVEL_ORDER = ['display', 'h1', 'h2', 'h3', 'body-lg', 'body', 'caption', 'overline'];
