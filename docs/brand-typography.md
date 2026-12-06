@@ -14,7 +14,7 @@
 2. 不引入任何需要从境外加载的在线字体（Google Fonts、Adobe Fonts、公共 CDN 字体包、第三方字体 SaaS）。字体二进制不进入本仓库。
 3. 字体尺寸只允许两种单位：Web 端 `px`，小程序端 `rpx`（750 设计宽）。小程序代码中禁止出现字号 px 字面量。
 4. 金额只规定显示格式；数值由系统以「分」为单位提供整数，前端不参与计算，也不做除法后的浮点四舍五入展示。
-5. 三端共 24 个文字样式（3 端 × 8 级），样式名与 token 路径一一对应，Figma 样式由 `tools/figma-text-styles` 生成。
+5. 三端共 24 个文字样式（3 端 × 8 级），样式名与 token 路径一一对应；Figma 侧交付的是样式定义与一键导入插件（`tools/figma-text-styles`），在目标 Figma 文件内创建样式需要该文件的设计侧权限，属一步导入的对接依赖。
 
 ## 2 假设基线（S6-BRAND-001 偏差清单缺失）
 
@@ -293,6 +293,7 @@ formatCents(123456789, { style: 'compact' });         // '123.46 万元'
 | 工作台 TDesign 主题 | 已有 | 将 `specimens/tokens.css` 的变量映射到 `--td-font-family`、`--td-font-size-*`，映射表见 README |
 | 小程序 TDesign 组件主题 | 已有 | `app.wxss` 注入同名变量；TDesign 小程序主题变量读取 `--td-font-size-*` |
 | 官网静态站 | 已有 | 引入 `tokens.css`，`body` 使用 `--font-family-web` |
+| 目标 Figma 文件（样式落地） | 需设计侧权限 | 本单交付 24 条样式定义 + 一键导入插件，不在任何 Figma 文件内创建样式；拥有该文件编辑权限的设计同学按 `tools/figma-text-styles/README.md` 导入一次即可 |
 
 接口桩约定：本单不调用任何后端接口；若后续由数据中台下发金额，字段名固定为 `amount_fen`（整数，单位分），前端只调用 `formatCents`。
 
@@ -303,4 +304,4 @@ formatCents(123456789, { style: 'compact' });         // '123.46 万元'
 | AC1 三端各 8 级、每级含字号/行高/字重/字间距/token 名 | 4.1–4.3 三张表，24 行齐全 | `tools/verify.mjs` 校验 3×8×5 属性与 styleName 映射 |
 | AC2 小程序 rpx 换算表与 Web px 一一对应 | 4.3 表 + `docs/rpx-conversion.md` | verify 解析换算表并按 375/390/414 重算比对 |
 | AC3 字体栈无境外在线字体并附许可证 | 3.1–3.3 | verify 检查 token 字体栈无 `url(` 与外域，文档含许可证表 |
-| AC4 Figma 文字样式与 token 名一致 | 4.1–4.3 的 Figma 样式列 | `tools/figma-text-styles/test-plugin.mjs` 用真实 token 生成 24 个样式并断言命名 |
+| AC4 Figma 文字样式与 token 名一致 | 4.1–4.3 的 Figma 样式列 | `tools/figma-text-styles/test-plugin.mjs` 用真实 token 生成 24 条样式规格并断言命名（12 项）；证据链＝创建逻辑单测 + 24 条规格与 token 一一对应 + 导入步骤。样式定义已交付，在客户 Figma 文件内创建需该文件设计侧权限，属一步导入的对接依赖 |

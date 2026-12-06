@@ -11,7 +11,7 @@
 | 字体与排版章节 | `docs/brand-typography.md` | 正式章节：假设基线、字体栈与许可证、三端 8 级、金额格式、中英混排、截断、修订前后对照、对接点 |
 | rpx 换算表 | `docs/rpx-conversion.md` | 750 设计宽公式、375/390/414 三档、取整策略、机器校验说明 |
 | Token JSON | `tokens/typography.tokens.json` | Tokens Studio 可导入；4 个集合、128 个 token；小程序含 rpx 与 px@375 双值 |
-| Figma 文字样式 | `tools/figma-text-styles/` | 最小插件：读取同一份 token JSON，一键创建 24 个 Text Style（Workbench/*、Site/*、MiniApp/*） |
+| Figma 文字样式 | `tools/figma-text-styles/` | 样式定义载体：读取同一份 token JSON 生成 24 个 Text Style 规格（Workbench/*、Site/*、MiniApp/*）；在目标 Figma 文件内执行创建需要该文件的设计侧权限 |
 | 静态样张 | `specimens/index.html` + `specimens/tokens.css` | 浏览器直接打开，三端 8 级、金额、混排、截断同页展示，可截图 |
 | 一致性校验 | `tools/verify.mjs` | 26 项检查：token 结构、rpx 换算、章节 ↔ token 对应、样张 CSS 同源、插件可用 |
 | 金额格式化参考实现 | `tools/money-format.mjs` + `tools/test/money-format.test.mjs` | 把「分」渲染成规范文本，5 组单测 |
@@ -238,7 +238,7 @@ formatCents(-123456);           // -¥1,234.56
 | 金额数据（数据中台） | 未接入 | 字段 `amount_fen:number` 正整数；负数为退款/差额；前端只格式化 |
 | 工作台 TDesign 主题 | 已存在 | 通过 `--td-font-family` 注入字体栈；字号按四属性变量覆盖 |
 | 小程序 TDesign 组件主题 | 已存在 | `app.wxss` 注入变量；不加载自定义字体 |
-| Figma 设计库 | 人工一步 | 插件创建 24 个 Text Style，命名与 token 一致 |
+| Figma 设计库 | 人工一步 | 24 条 Text Style 定义 + 一键导入插件，命名与 token 一致；在客户 Figma 文件内落地需该文件设计侧权限，属一步导入的对接依赖 |
 
 本单不调用任何后端接口，也无需数据库/缓存；全部校验可离线执行。
 
@@ -249,17 +249,18 @@ formatCents(-123456);           // -¥1,234.56
 | AC1 | 三端各 8 级，每级含字号、行高、字重、字间距、token 名 | `docs/brand-typography.md` 4.1–4.3；`tokens/typography.tokens.json` | `node tools/verify.mjs` 的「三端集合各含 8 级」「每级恰好 5 个属性」「styleName 一一对应」 | 24 级 × 5 属性，全 PASS |
 | AC2 | 小程序 rpx 换算表与 Web px 一一对应 | `docs/rpx-conversion.md` 3–4 节；token 的 `rpx`/`pxAt375` 双值 | `node tools/verify.mjs` 的「字号/行高换算表 8 行 × 3 档」 | 48 个单元格按公式重算全部一致，PASS |
 | AC3 | 字体栈无境外在线字体，附来源与许可证 | `docs/brand-typography.md` 3.1–3.3；`core.font.family.*` | verify 的「Web 字体栈为系统字体且无 url()/外域请求」「文档含许可证表」 | 8 级系统栈，0 网络字体请求，PASS |
-| AC4 | Figma 文字样式命名与 token 名一致 | `tools/figma-text-styles/`（插件 + 单测） | `node tools/figma-text-styles/test-plugin.mjs` | 24 个样式名与 token 一致，12 项 PASS |
+| AC4 | Figma 文字样式命名与 token 名一致 | `tools/figma-text-styles/`（插件 + 单测） | `node tools/figma-text-styles/test-plugin.mjs`；规格与 token 逐条比对 | 证据链：插件创建逻辑 12 项单测 + 24 条样式规格与 token 一一对应 + 导入步骤，命名一致 12 项 PASS。交付物是样式定义与导入插件，样式在客户 Figma 文件内落地需该文件设计侧权限，本环境无此权限 |
 
 ## 已知限制与风险
 
-1. **基线是假设值**：S6-BRAND-001 偏差清单未下发，第 2 节旧值为虚构自洽值；若实际清单取值不同，只需替换对照表旧值列，本次的结构与三级取值仍需业务确认。
-2. **Figma 字体是近似**：Figma 文字样式只能绑定单一字体族，插件按 PingFang SC → Source Han Sans SC → Noto Sans SC → Inter → Roboto 探测本机字体；最终字形以 CSS 系统栈为准，设计稿与实现存在可预期的轻微字宽差异。
-3. **插件未在 Figma 客户端内执行过**：本环境没有 Figma 运行实例，24 个样式的创建逻辑以 mock `figma` API 在 Node 沙箱内验证（12 项单测）；到设计同学机器上按 `tools/figma-text-styles/README.md` 导入即可，属人工一步。
-4. **自托管字体的子集化命令未实跑**：本机未安装 fonttools，`pyftsubset` 命令与体积指标是方案性说明；默认方案为系统字体栈，不依赖子集化即可上线。
-5. **样张截图为人工步骤**：`specimens/index.html` 可直接打开，截图由评审在浏览器完成；页面数值与 token 由 verify 保证同源。
-6. **行尾差异已隔离**：`.gitattributes` 统一 LF；`verify.mjs` 读取时把 CRLF 归一化为 LF。真实验证方式：把全仓文本换成 CRLF 再跑 `node tools/verify.mjs`，仍为 26 passed / 0 failed（修复前此项在 Windows 克隆会误报「CSS 与 token 不一致」）。
-7. **Tokens Studio 导入未在真实 Figma 会话验证**：JSON 结构按 Tokens Studio 的 `$metadata.tokenSetOrder` + W3C 风格 token 对象书写，并由 verify 校验完整性；若所用 Tokens Studio 版本对 `$extensions` 严格校验，rpx 双值可改放独立集合，不影响主值。
+1. **Figma 样式只在定义层交付，未在客户文件内建立**：本环境没有目标 Figma 文件的编辑权限，交付物是 token 里的 24 条样式定义 + 一键导入插件。插件创建逻辑用 mock `figma` API 做 12 项单测、24 条规格与 token 逐条比对通过，但「客户 Figma 文件里出现 24 个 Text Style」需要该文件的设计侧权限，属一步导入的对接依赖，本 README 不声称已完成该动作。
+2. **基线是假设值**：S6-BRAND-001 偏差清单未下发，第 2 节旧值为虚构自洽值；若实际清单取值不同，只需替换对照表旧值列，本次的结构与三级取值仍需业务确认。
+3. **Figma 字体是近似**：Figma 文字样式只能绑定单一字体族，插件按 PingFang SC → Source Han Sans SC → Noto Sans SC → Inter → Roboto 探测本机字体；最终字形以 CSS 系统栈为准，设计稿与实现存在可预期的轻微字宽差异。
+4. **插件未在 Figma 客户端内执行过**：本环境没有 Figma 运行实例，24 个样式的创建逻辑以 mock `figma` API 在 Node 沙箱内验证（12 项单测）；到设计同学机器上按 `tools/figma-text-styles/README.md` 导入即可，属人工一步。
+5. **自托管字体的子集化命令未实跑**：本机未安装 fonttools，`pyftsubset` 命令与体积指标是方案性说明；默认方案为系统字体栈，不依赖子集化即可上线。
+6. **样张截图为人工步骤**：`specimens/index.html` 可直接打开，截图由评审在浏览器完成；页面数值与 token 由 verify 保证同源。
+7. **行尾口径**：`.gitattributes` 固定 LF；`verify.mjs` 读取时把 CRLF 归一化为 LF 再比对，所以 Windows 检出（CRLF）与 Linux（LF）都应 PASS，结论口径是「归一化后一致」，不承诺字节级相同。真实验证：全仓文本换成 CRLF 再跑 `node tools/verify.mjs`，26 passed / 0 failed（`docs/checks/verify-crlf-simulation.txt`）。
+8. **Tokens Studio 导入未在真实 Figma 会话验证**：JSON 结构按 Tokens Studio 的 `$metadata.tokenSetOrder` + W3C 风格 token 对象书写，并由 verify 校验完整性；若所用 Tokens Studio 版本对 `$extensions` 严格校验，rpx 双值可改放独立集合，不影响主值。
 
 ## 许可证与合规
 
