@@ -30,14 +30,20 @@ PASS  行高换算表 8 行 × 3 档宽度全部等于公式重算值  (24 个�
 PASS  specimens/tokens.css 与 token 文件同源（可重建一致）  (7663 字符)
 PASS  样张页引用 tokens.css 并覆盖 24 个文字样式
 
-## Figma 插件
-PASS  manifest.json 合法且主文件/UI 存在  (Brand Typography - 24 Text Styles)
-PASS  code.js 语法可编译（vm.Script）  (7172 字符)
+## Figma 插件与 .fig 落盘
+PASS  manifest.json 合法（无 UI、不联网、动态页面）  (ClawForge 2123 Typography Styles)
+PASS  code.tpl.js 保留 __TOKENS__ 占位（模板可再生成）  (7416 字符)
+PASS  code.js 与 tokens/typography.tokens.json 同步（生成物未过期）  (同步)
+PASS  figma/2123-brand-typography.fig 是合法 .fig（ZIP 容器含 canvas.fig 与 meta.json）  (84262 B canvas + meta.json)
+PASS  docs/figma-styles.md 的 24 行表格与 token 样式名逐条一致  (24 行)
+PASS  四张 Figma 取证截图存在且非空  (4 张)
+PASS  code.js 语法可编译（vm.Script）  (16571 字符)
 PASS  插件 buildSpecs 产出的 24 个样式名与 token 完全一致  (24 条)
 PASS  插件说明含 Figma 导入步骤与字体近似声明
 
 ## 金额格式化
 PASS  工具输出与文档第 5 节示例逐条一致  (6 条)
 
-SUMMARY: 26 passed, 0 failed
+SUMMARY: 31 passed, 0 failed
 RESULT: PASS
+

@@ -5,11 +5,13 @@
  * 退出码：0 全部 PASS，1 存在 FAIL。
  */
 import { readFileSync, existsSync } from 'node:fs';
+import { inflateRawSync } from 'node:zlib';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import vm from 'node:vm';
 import { buildCss } from './build-specimen.mjs';
 import { formatCents } from './money-format.mjs';
+import { render as renderPlugin } from './build-figma-plugin.mjs';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 // 统一按 LF 读取：Windows 上 git 可能以 CRLF 检出，行尾差异不应误判为内容不一致。
@@ -40,6 +42,32 @@ function check(name, fn) {
 function group(title) { console.log(''); console.log('## ' + title); }
 function assert(cond, msg) { if (!cond) throw new Error(msg); }
 const round2 = (n) => (Math.round(n * 100) / 100).toFixed(2);
+
+// 最小 ZIP 读取（仅支持 store/deflate），用于校验 .fig 容器内容；不引第三方依赖。
+function unzipSync(buf) {
+  const eocd = buf.lastIndexOf(Buffer.from([0x50, 0x4b, 0x05, 0x06]));
+  assert(eocd > 0, '.fig 缺 EOCD');
+  const count = buf.readUInt16LE(eocd + 10);
+  let off = buf.readUInt32LE(eocd + 16);
+  const out = {};
+  for (let i = 0; i < count; i++) {
+    if (buf.readUInt32LE(off) !== 0x02014b50) break;
+    const method = buf.readUInt16LE(off + 10);
+    const compSize = buf.readUInt32LE(off + 20);
+    const nameLen = buf.readUInt16LE(off + 28);
+    const extraLen = buf.readUInt16LE(off + 30);
+    const commentLen = buf.readUInt16LE(off + 32);
+    const localOff = buf.readUInt32LE(off + 42);
+    const name = buf.toString('utf8', off + 46, off + 46 + nameLen);
+    const lNameLen = buf.readUInt16LE(localOff + 26);
+    const lExtraLen = buf.readUInt16LE(localOff + 28);
+    const dataStart = localOff + 30 + lNameLen + lExtraLen;
+    const data = buf.subarray(dataStart, dataStart + compSize);
+    out[name] = method === 0 ? Buffer.from(data) : inflateRawSync(data);
+    off += 46 + nameLen + extraLen + commentLen;
+  }
+  return out;
+}
 
 const tokensText = read('tokens/typography.tokens.json');
 const tokens = JSON.parse(tokensText);
@@ -313,18 +341,70 @@ check('样张页引用 tokens.css 并覆盖 24 个文字样式', () => {
   }
 });
 
-group('Figma 插件');
+group('Figma 插件与 .fig 落盘');
 
-check('manifest.json 合法且主文件/UI 存在', () => {
+check('manifest.json 合法（无 UI、不联网、动态页面）', () => {
   const manifest = JSON.parse(read('tools/figma-text-styles/manifest.json'));
   assert(manifest.main === 'code.js', 'main 应为 code.js');
-  assert(manifest.ui === 'ui.html', 'ui 应为 ui.html');
   assert(manifest.api === '1.0.0', 'api 应为 1.0.0');
   assert(manifest.editorType.includes('figma'), 'editorType 缺 figma');
   assert(manifest.documentAccess === 'dynamic-page', 'documentAccess 应为 dynamic-page');
+  assert(JSON.stringify(manifest.networkAccess.allowedDomains) === '["none"]', 'networkAccess 应为 none');
   assert(exists('tools/figma-text-styles/code.js'), '缺 code.js');
-  assert(exists('tools/figma-text-styles/ui.html'), '缺 ui.html');
+  assert(exists('tools/figma-text-styles/code.tpl.js'), '缺 code.tpl.js');
   return manifest.name;
+});
+
+check('code.tpl.js 保留 __TOKENS__ 占位（模板可再生成）', () => {
+  const tpl = read('tools/figma-text-styles/code.tpl.js');
+  assert(tpl.includes('__TOKENS__'), '模板缺 __TOKENS__ 占位');
+  assert(tpl.includes('function buildSpecs'), '模板缺 buildSpecs');
+  return tpl.length + ' 字符';
+});
+
+check('code.js 与 tokens/typography.tokens.json 同步（生成物未过期）', () => {
+  assert(read('tools/figma-text-styles/code.js').replace(/\r\n/g, '\n') === renderPlugin(tokens).replace(/\r\n/g, '\n'), 'code.js 已过期，请运行 node tools/build-figma-plugin.mjs');
+  return '同步';
+});
+
+check('figma/2123-brand-typography.fig 是合法 .fig（ZIP 容器含 canvas.fig 与 meta.json）', () => {
+  assert(exists('figma/2123-brand-typography.fig'), '缺 .fig 文件');
+  const buf = readFileSync(join(ROOT, 'figma/2123-brand-typography.fig'));
+  assert(buf.length > 50000, '.fig 过小：' + buf.length);
+  assert(buf[0] === 0x50 && buf[1] === 0x4b, '.fig 不是 ZIP 容器');
+  const zip = unzipSync(buf);
+  assert(zip['canvas.fig'], '.fig 缺 canvas.fig');
+  assert(zip['meta.json'], '.fig 缺 meta.json');
+  const meta = JSON.parse(zip['meta.json'].toString('utf8'));
+  assert(meta.client_meta.render_coordinates.width >= 1000, '样张宽度异常：' + meta.client_meta.render_coordinates.width);
+  return zip['canvas.fig'].length + ' B canvas + meta.json';
+});
+
+check('docs/figma-styles.md 的 24 行表格与 token 样式名逐条一致', () => {
+  const doc = read('docs/figma-styles.md');
+  let n = 0;
+  for (const p of PLATFORMS) {
+    for (const lv of LEVEL_ORDER) {
+      const name = p.prefix + '/' + LEVEL_LABEL[lv];
+      const row = doc.split('\n').find((line) => line.startsWith('| ' + name + ' |'));
+      assert(row, '文档缺表格行 ' + name);
+      assert(row.includes('typography.' + p.group + '.' + lv), '表格行 token 路径不符：' + name);
+      n++;
+    }
+  }
+  assert(doc.includes('Import plugin from manifest'), '缺 Figma 导入步骤');
+  assert(doc.includes('Inter') && doc.includes('中文'), '缺字体近似说明');
+  return n + ' 行';
+});
+
+check('四张 Figma 取证截图存在且非空', () => {
+  const shots = ['figma-styles-workbench', 'figma-styles-site', 'figma-styles-miniapp', 'figma-spec-page'];
+  for (const s of shots) {
+    const p = 'docs/screenshots/' + s + '.png';
+    assert(exists(p), '缺截图 ' + p);
+    assert(readFileSync(join(ROOT, p)).length > 50000, '截图过小：' + p);
+  }
+  return shots.length + ' 张';
 });
 
 check('code.js 语法可编译（vm.Script）', () => {

@@ -1,14 +1,14 @@
-﻿PASS  code.js 可被沙箱加载并导出接口
-PASS  生成 3 端 × 8 级 = 24 条样式规格
-PASS  样式名集合与预期 24 个完全一致且唯一
-PASS  每条规格的字号/行高/字重/字间距与 token 数值一致
-PASS  token 缺失层级时 buildSpecs 必须抛错
-PASS  样式名重复时 buildSpecs 必须抛错
-PASS  缺 $metadata 时 buildSpecs 必须抛错
-PASS  创建 24 个样式（Inter 提供 Regular + Semi Bold）
-PASS  重复运行幂等：更新 24 个，不新建
-PASS  字体族回退：仅 PingFang SC 时选 PingFang SC，600 命中 Semibold
-PASS  字体族只剩 Inter Regular 时回退 Regular 并仍创建 24 个
-PASS  无可用字体时抛错而不是静默跳过
+﻿PASS  插件导出 buildSpecs / SPECS / lsPx  (ok)
+PASS  内联 token 恰好 3 端，无多余集合  (web-workbench,web-site,mini-program)
+PASS  样式总数 24（3 端 × 8 级）  (24)
+PASS  样式名与预期 24 个逐字一致且无重复  (24/24)
+PASS  每端 8 级顺序与 token 层级一致  (display→overline)
+PASS  字号/行高/字重/字间距逐条等于 token 值  (24 × 5 属性)
+PASS  buildSpecs(仓库 token) 与内联 SPECS 完全一致（防数据漂移）  (24 条一致)
+PASS  字号字符串解析为像素数值  (40px→40)
+PASS  em 字间距换算为像素（Figma PIXELS 单位）  (0.08em@12=0.96px)
+PASS  小程序 rpx 与插件 px 值换算自洽（rpx = px × 2，375 屏宽）  (8 级一致)
+PASS  样式名命名规则统一（端/层级，无空格）  (24/24)
 
-RESULT: 12 passed, 0 failed
+SUMMARY: 11 passed, 0 failed
+

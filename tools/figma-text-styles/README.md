@@ -1,52 +1,38 @@
-# Figma 文字样式插件（24 个 Text Style）
+# Figma 文字样式构建插件（ClawForge 2123）
 
-最小 Figma 插件：读取仓库里的 `tokens/typography.tokens.json`，一键创建三端共 24 个 Text Style。
+在任意 Figma 设计文件里一键生成 24 条本地 Text Style（三端 × 8 级），并生成一页 24 行样张。样式名与 `tokens/typography.tokens.json` 的 `styleName` 逐字一致，不出现客户名称。
 
-## 为什么不是截图
+## 文件
 
-Figma 文件本身无法在命令行里生成并被自动验收，因此本单选择「可复跑的插件 + 真实 token 输入」：插件逻辑在 Node 沙箱里用 mock `figma` API 跑单测（`test-plugin.mjs`），断言 24 个样式的名称、字号、行高、字重、字间距与 token 完全一致；到 Figma 里执行的是同一份 `code.js`。
-
-## 安装与导入
-
-1. 打开 Figma 桌面端（或浏览器版），进入任意文件。
-2. 菜单 `Plugins → Development → Import plugin from manifest...`。
-3. 选择本目录的 `manifest.json`（`tools/figma-text-styles/manifest.json`）。
-4. 菜单 `Plugins → Development → Brand Typography - 24 Text Styles` 打开插件面板。
-5. 在面板里点「选择文件」，选 `tokens/typography.tokens.json`；也可直接粘贴文件内容。
-6. 点「创建 / 更新 24 个文字样式」。
-7. 在右侧面板 `Local styles`（本地样式）中检查，应出现 `Workbench/*`、`Site/*`、`MiniApp/*` 三组共 24 个文字样式。
-
-> 若 Figma 报 `manifest id` 非法（旧版本对 id 格式更严），把 `manifest.json` 的 `id` 换成你在 Figma 里新建插件时生成的 id，其余字段不要改。
-
-## 命名与 token 的对应
-
-| Figma 样式名 | token 路径 |
+| 文件 | 作用 |
 | --- | --- |
-| `Workbench/H1` | `typography.workbench.h1.styleName` |
-| `Site/Body-Lg` | `typography.site.body-lg.styleName` |
-| `MiniApp/Caption` | `typography.miniApp.caption.styleName` |
+| `code.tpl.js` | 插件逻辑模板，样式数据处留 `__TOKENS__` 占位符。**改逻辑改这里**。 |
+| `code.js` | 由 `node tools/build-figma-plugin.mjs` 用 token 数据填充模板生成，Figma 实际加载的文件。**不要手改**。 |
+| `manifest.json` | 开发插件清单：`main: code.js`、`documentAccess: dynamic-page`、`networkAccess.allowedDomains: ["none"]`（不联网）。 |
+| `test-plugin.mjs` | Node 沙箱测试（无 figma 全局时插件只导出纯函数），11 项断言。 |
 
-完整 24 行见 `docs/brand-typography.md` 第 4 节的三张表，`tools/verify.mjs` 会校验 24 个名称与 token 一一对应。
-
-## 字体映射（重要限制）
-
-Figma 文字样式只能绑定一个字体族，而品牌规范用的是系统字体栈（macOS/Windows/Android 各不相同）。插件按下列优先级探测本机已安装字体：
-
-`PingFang SC` → `Source Han Sans SC` → `Noto Sans SC` → `Inter` → `Roboto`
-
-字重映射：400 → Regular，600 → Semi Bold / Semibold / Demi Bold（按字体族命名自适应），700 → Bold。未命中时回落到 Regular，并在返回结果里体现实际字体族。
-
-因此 Figma 里看到的字形是**近似还原**，文字度量的最终依据仍是 CSS 字体栈（`docs/brand-typography.md` 3.1）。这也是设计交付与代码交付之间已知的差异，不视为缺陷。
-
-## 幂等与更新
-
-- 同名样式已存在时只更新属性，不新建，因此可以反复运行。
-- 每次运行会打印新建 / 更新数量，并在样式 description 写入 `token: typography.<端>.<层级>`，便于反查。
-
-## 单测
+## 生成（token 变更后必做）
 
 ```bash
-node tools/figma-text-styles/test-plugin.mjs
+node tools/build-figma-plugin.mjs          # 重新生成 code.js
+node tools/build-figma-plugin.mjs --check  # 只校验 code.js 是否过期（CI 友好）
 ```
 
-覆盖：24 条规格生成、名称唯一、字号/行高/字重/字间距与 token 一致、字重→字体样式映射、字体族回退、幂等更新、缺层级报错、重复样式名报错。
+## 导入与运行
+
+1. Figma 桌面版 → 打开任意文件或新建空白文件。
+2. 菜单 **Figma → Plugins → Development → Import plugin from manifest…**，选择本目录 `manifest.json`。
+3. **Plugins → Development → ClawForge 2123 Typography Styles** 运行。
+4. 成功提示：`样式 24 条（删除旧同名 24 条）· 样张 24/24 行`；右侧 **Text styles** 面板出现 Workbench / Site / MiniApp 三个分组，各 8 条。
+
+插件行为：先删同名旧样式（`Workbench/`、`Site/`、`MiniApp/` 前缀）再重建，因此可反复运行；每次运行会清空并重画 `Typography Spec 2123` 页。
+
+## 字体近似说明
+
+插件按 `Inter → Roboto → Arial` 的可用性挑选字体族，本次实测为 **Inter**。Inter 不覆盖中文，中文由系统回退渲染（macOS 上是 PingFang SC，Windows 上是微软雅黑），所以样式证明的是层级/字号/行高/字重/字间距与命名，**不等于中文字体已交付**。中文落地请按 `docs/brand-typography.md` 第 3 节的字体栈与自托管子集方案，把样式的字体族替换为具备授权的字体后复查字宽与换行。
+
+## 已知限制
+
+- 插件不读网络、不读仓库文件，token 数据在生成阶段内联进 `code.js`；因此 token 改了必须重新生成，否则 `verify.mjs` 会报 `code.js 已过期`。
+- 在 Figma 里文字样式只能绑定一个具体字体（family + style），无法表达 CSS 字体栈；三端回退顺序由 `docs/brand-typography.md` 与 CSS 变量负责，Figma 样式只固定层级尺寸。
+
